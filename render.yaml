@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vidpull-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        value: https://vidpull.pages.dev   # ganti dengan alamat Cloudflare Pages Anda
+      - key: MAX_DURATION
+        value: "900"                       # server gratis lemah, batasi 15 menit
+      - key: RATE_LIMIT
+        value: "6"
